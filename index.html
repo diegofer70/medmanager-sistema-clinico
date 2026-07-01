@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedManager - Sistema Clínico</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div id="login-screen" class="page active">
+        <div class="login-container">
+            <div class="login-header">
+                <i class="fa-solid fa-heart-pulse logo-icon"></i>
+                <h2>MedManager</h2>
+                <p>Acesse sua conta para gerenciar a clínica</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="medico@clinica.com"
+                        value="demo@medmanager.com">
+                </div>
+                <div class="input-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" required placeholder="••••••••" value="123456">
+                </div>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p class="login-footer">Dica: Use os dados pré-preenchidos para testar.</p>
+        </div>
+    </div>
+
+    <div id="dashboard-screen" class="page">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <span>MedManager</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active" data-tab="agenda-dia">
+                    <i class="fa-solid fa-calendar-day"></i> Agenda do Dia
+                </a>
+                <a href="#" class="menu-item" data-tab="visao-semanal">
+                    <i class="fa-solid fa-calendar-week"></i> Visão Semanal
+                </a>
+                <a href="#" class="menu-item" data-tab="pacientes">
+                    <i class="fa-solid fa-user-injured"></i> Prontuários
+                </a>
+                <a href="#" class="menu-item" data-tab="mensagens">
+                    <i class="fa-solid fa-comments"></i> Mensagens
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Agenda do Dia</h1>
+                <div class="user-profile">
+                    <span>Dr. Alexandre Silva</span>
+                    <div class="avatar">AS</div>
+                </div>
+            </header>
+
+            <div class="content-body">
+
+                <section id="agenda-dia" class="tab-content active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Compromissos de Hoje</h3>
+                            <span class="date-badge" id="current-date">30/06/2026</span>
+                        </div>
+                        <div class="appointments-list" id="daily-appointments">
+                        </div>
+                    </div>
+                </section>
+
+                <section id="visao-semanal" class="tab-content">
+                    <div class="week-grid" id="weekly-calendar">
+                    </div>
+                </section>
+
+                <section id="pacientes" class="tab-content">
+                    <div class="patients-layout">
+                        <div class="card patient-sidebar">
+                            <h3>Pacientes</h3>
+                            <div class="search-box">
+                                <input type="text" id="search-patient" placeholder="Buscar paciente...">
+                            </div>
+                            <ul class="patient-list" id="patients-list-ul">
+                            </ul>
+                        </div>
+                        <div class="card medical-record" id="medical-record-view">
+                            <div class="empty-state">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>Selecione um paciente para visualizar o prontuário histórico.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="mensagens" class="tab-content">
+                    <div class="chat-container">
+                        <div class="chat-sidebar">
+                            <div class="chat-search">
+                                <input type="text" placeholder="Buscar conversa...">
+                            </div>
+                            <div class="chat-users-list" id="chat-users-list">
+                            </div>
+                        </div>
+
+                        <div class="chat-window" id="chat-window">
+                            <div class="empty-chat">
+                                <i class="fa-brand fa-whatsapp"
+                                    style="font-size: 4rem; color: #cbd5e1; margin-bottom: 1rem;"></i>
+                                <p>Selecione um paciente para iniciar a conversa.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
